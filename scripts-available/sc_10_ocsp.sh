@@ -150,7 +150,7 @@ checkocsp() {
     local responder_id signer_info
     local OCSP_RESPONDER_CERT_ISSUER OCSP_RESPONDER_CERT_SUBJECT
     local OCSP_RESPONDER_CERT_NOT_BEFORE OCSP_RESPONDER_CERT_NOT_AFTER
-    local OCSP_RESPONDER_CERT_CHECK_VALIDITY OCSP_RESPONDER_CERT_CHECK_RETCODE
+    local OCSP_RESPONDER_CERT_CHECK_VALIDITY validity_index validity_level
 
     if ! openssl_stderr=$(mktemp) ; then
       ocsp_response_error "$OCSP_CERT" "could not capture OpenSSL diagnostics"
@@ -219,41 +219,36 @@ checkocsp() {
       diagnostic="could not identify the OCSP signing certificate"
     elif [[ -z $OCSP_RESPONDER_CERT_NOT_BEFORE || -z $OCSP_RESPONDER_CERT_NOT_AFTER ]] ; then
       diagnostic="missing OCSP signing certificate validity dates"
+    elif OCSP_RESPONDER_CERT_CHECK_VALIDITY=$(TZ=UTC LC_ALL=C "$SYSCHECK_HOME/lib/cmp_dates.py" "$OCSP_RESPONDER_CERT_NOT_BEFORE" "$OCSP_RESPONDER_CERT_NOT_AFTER" --warnminutes "${WARN_OCSP_RESPONDER_CERT_EXPIRE}" --errorminutes "${ERROR_OCSP_RESPONDER_CERT_EXPIRE}" 2>/dev/null) ; then
+      validity_index=2
+      validity_level=$INFO
     else
-      OCSP_RESPONDER_CERT_CHECK_VALIDITY=$(TZ=UTC LC_ALL=C "$SYSCHECK_HOME/lib/cmp_dates.py" "$OCSP_RESPONDER_CERT_NOT_BEFORE" "$OCSP_RESPONDER_CERT_NOT_AFTER" --warnminutes "${WARN_OCSP_RESPONDER_CERT_EXPIRE}" --errorminutes "${ERROR_OCSP_RESPONDER_CERT_EXPIRE}" 2>/dev/null)
-      OCSP_RESPONDER_CERT_CHECK_RETCODE=$?
-      if [[ -z $OCSP_RESPONDER_CERT_CHECK_VALIDITY ]] || (( OCSP_RESPONDER_CERT_CHECK_RETCODE > 3 )) ; then
-        diagnostic="could not compare OCSP signing certificate dates (exit $OCSP_RESPONDER_CERT_CHECK_RETCODE)"
-      fi
+      case $? in
+        1) validity_index=3; validity_level=$WARN ;;
+        2) validity_index=4; validity_level=$ERROR ;;
+        3) validity_index=5; validity_level=$ERROR ;;
+        *) diagnostic="unexpected exit from OCSP signing certificate date comparison" ;;
+      esac
+    fi
+
+    # A calculation failure can share an exit status with a validity warning.
+    if [[ -z $diagnostic && -z $OCSP_RESPONDER_CERT_CHECK_VALIDITY ]] ; then
+      diagnostic="OCSP signing certificate date comparison returned no result"
     fi
 
     if [[ -n $diagnostic ]] ; then
       printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $ERROR -e ${ERRNO[1]} -d "${DESCR[1]}" -1 "$OCSP_CERT: $diagnostic"
       ERRSTATUS=$((ERRSTATUS + 1))
       GLOBALMESSAGE="${GLOBALMESSAGE}; $OCSP_CERT: $diagnostic"
-
-# ocsp responder cert has already expired
-    elif [ $OCSP_RESPONDER_CERT_CHECK_RETCODE -eq 3 ] ; then
-      printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $ERROR -e ${ERRNO[5]} -d "${DESCR[5]}" -1 "${OCSP_RESPONDER_CERT_ISSUER}" -2 "${OCSP_RESPONDER_CERT_CHECK_VALIDITY}"
-      ERRSTATUS=$(expr $ERRSTATUS + 1)
-      GLOBALMESSAGE="${GLOBALMESSAGE}; ${OCSP_RESPONDER_CERT_ISSUER}"
-
-# ocsp responder cert has passed  configured error time
-    elif [ $OCSP_RESPONDER_CERT_CHECK_RETCODE -eq 2 ] ; then
-      printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $ERROR -e ${ERRNO[4]} -d "${DESCR[4]}" -1 "${OCSP_RESPONDER_CERT_ISSUER}" -2 "${OCSP_RESPONDER_CERT_CHECK_VALIDITY}"
-      ERRSTATUS=$(expr $ERRSTATUS + 1)
-      GLOBALMESSAGE="${GLOBALMESSAGE}; ${OCSP_RESPONDER_CERT_ISSUER}"
-
-# ocsp responder cert has passed  configured warn time
-    elif [ $OCSP_RESPONDER_CERT_CHECK_RETCODE -eq 1 ] ; then
-      printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $WARN -e ${ERRNO[3]} -d "${DESCR[3]}" -1 "${OCSP_RESPONDER_CERT_ISSUER}" -2 "${OCSP_RESPONDER_CERT_CHECK_VALIDITY}"
-      WARNSTATUS=$(expr $WARNSTATUS + 1)
-      GLOBALMESSAGE="${GLOBALMESSAGE}; ${OCSP_RESPONDER_CERT_ISSUER}"
-
-# ocsp responder cert is before any warn/error time
-    elif [ $OCSP_RESPONDER_CERT_CHECK_RETCODE -eq 0 ] ; then
-      printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $INFO -e ${ERRNO[2]} -d "${DESCR[2]}" -1 "${OCSP_RESPONDER_CERT_ISSUER}" -2 "${OCSP_RESPONDER_CERT_CHECK_VALIDITY}"
-
+    else
+      printlogmess -n "$SCRIPTNAME" -i "$SCRIPTID" -x "$SCRIPTINDEX" -l "$validity_level" -e "${ERRNO[$validity_index]}" -d "${DESCR[$validity_index]}" -1 "$OCSP_RESPONDER_CERT_ISSUER" -2 "$OCSP_RESPONDER_CERT_CHECK_VALIDITY"
+      case $validity_level in
+        "$WARN") WARNSTATUS=$((WARNSTATUS + 1)) ;;
+        "$ERROR") ERRSTATUS=$((ERRSTATUS + 1)) ;;
+      esac
+      if [[ $validity_level != "$INFO" ]] ; then
+        GLOBALMESSAGE="${GLOBALMESSAGE}; ${OCSP_RESPONDER_CERT_ISSUER}"
+      fi
     fi
 
 
