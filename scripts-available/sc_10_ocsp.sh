@@ -145,7 +145,7 @@ checkocsp() {
         printverbose "openssl ocsp -issuer $OCSP_ISSUER -cert $OCSP_CERT -CAfile $OCSP_CACHAIN -url $OCSP_URL"
     fi
 
-    local openssl_stderr openssl_rc openssl_diagnostic diagnostic
+    local openssl_stderr openssl_failed=0 openssl_diagnostic diagnostic
     local START STOP OCSPdeltaTns OCSPINFO OCSP_STATUS='' line status_prefix="$OCSP_CERT: "
     local responder_id signer_info
     local OCSP_RESPONDER_CERT_ISSUER OCSP_RESPONDER_CERT_SUBJECT
@@ -157,21 +157,22 @@ checkocsp() {
       return 1
     fi
     START=$(date +"%s%3N")
-    OCSPINFO=$(openssl ocsp -timeout "${TIMEOUT}" -issuer "$OCSP_ISSUER" -cert "$OCSP_CERT" -CAfile "$OCSP_CACHAIN" -resp_text -url "$OCSP_URL" 2>| "$openssl_stderr")
-    openssl_rc=$?
+    if ! OCSPINFO=$(openssl ocsp -timeout "${TIMEOUT}" -issuer "$OCSP_ISSUER" -cert "$OCSP_CERT" -CAfile "$OCSP_CACHAIN" -resp_text -url "$OCSP_URL" 2>| "$openssl_stderr") ; then
+      openssl_failed=1
+    fi
     STOP=$(date +"%s%3N")
     OCSPdeltaTns=$((STOP - START))
     openssl_diagnostic=$(< "$openssl_stderr")
     rm -f -- "$openssl_stderr"
 
     # OpenSSL can print a certificate status even when verification fails.
-    if (( openssl_rc != 0 )) || [[ $openssl_diagnostic == *'Response Verify Failure'* ]] ; then
+    if (( openssl_failed )) || [[ $openssl_diagnostic == *'Response Verify Failure'* ]] ; then
       diagnostic=$(grep -m1 '^Responder Error:' <<< "$OCSPINFO")
       if [[ -z $diagnostic && $openssl_diagnostic == *'Response Verify Failure'* ]] ; then
         diagnostic='Response Verify Failure'
       fi
       diagnostic=${diagnostic:-${openssl_diagnostic%%$'\n'*}}
-      ocsp_response_error "$OCSP_CERT" "${diagnostic:-OpenSSL OCSP exited with status $openssl_rc}"
+      ocsp_response_error "$OCSP_CERT" "${diagnostic:-OpenSSL OCSP request failed}"
       return 1
     fi
 
