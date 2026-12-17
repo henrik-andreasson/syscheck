@@ -1,0 +1,27 @@
+FROM debian:stable-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates \
+      curl \
+      openssl \
+      procps \
+      python3 \
+      mariadb-client-core \
+ && ln -s /usr/bin/mariadb /usr/local/bin/mysql \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV SYSCHECK_HOME=/opt/syscheck
+
+COPY syscheck.sh sidecar-entrypoint.sh ${SYSCHECK_HOME}/
+COPY config/ ${SYSCHECK_HOME}/config/
+COPY lang/ ${SYSCHECK_HOME}/lang/
+COPY lib/ ${SYSCHECK_HOME}/lib/
+COPY scripts-available/ ${SYSCHECK_HOME}/scripts-available/
+COPY related-available/ ${SYSCHECK_HOME}/related-available/
+
+RUN mkdir -p ${SYSCHECK_HOME}/scripts-enabled ${SYSCHECK_HOME}/related-enabled ${SYSCHECK_HOME}/var
+
+WORKDIR ${SYSCHECK_HOME}
+
+ENTRYPOINT ["/opt/syscheck/sidecar-entrypoint.sh"]
