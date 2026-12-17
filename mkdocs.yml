@@ -5,7 +5,7 @@ nav:
   - Install: install.md
   - Config: config-management.md
   - Output Formats: output-format.md
-  - MariaDB Backup: syscheck-backup-management.md
+  - MariaDB Backup: backup-management.md
   - SSH Keys: ssh-keys-setup.md
   - OP5: integration-with-op5.md
   - Output destinations: output-destinations.md
@@ -19,6 +19,8 @@ nav:
   - Logbook: logbook.md
   - Logbook Help: help-logbook.md
   - Util cmpdates: cmp_dates.md
+  - Testing: testing.md
+  - Container plan: container-plan.md
 
 theme: material
 repo_url: https://github.com/henrik-andreasson/syscheck
