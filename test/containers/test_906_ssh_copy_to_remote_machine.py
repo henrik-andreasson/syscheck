@@ -207,3 +207,47 @@ def test_help_documents_every_error_code(copy):
 
     for n in range(1, 8):
         assert f"906{n} / " in res.output, res.output
+
+
+# --- --overwrite ------------------------------------------------------------
+
+def test_overwrite_replaces_an_existing_remote_file(copy):
+    """`--overwrite` skips the 9067 guard so a file that is meant to be
+    replaced — a freshly published CRL, from `905` and `925` — can be."""
+    copy.run_script(SCRIPT, *args(copy))
+    copy.exec(f"head -c 4096 /dev/urandom > {LOCAL}").check()
+
+    run = copy.run_script(SCRIPT, "--overwrite", *args(copy))
+
+    assert not any(m.errno == "9067" for m in own(run)), run.describe()
+    assert any(m.errno == "9061" for m in own(run)), run.describe()
+    local = copy.exec(f"sha1sum {LOCAL}").check().stdout.split()[0]
+    remote = copy.remote(f"sha1sum {REMOTE_DIR}/payload.gz").check().stdout.split()[0]
+    assert local == remote, "the remote file was not replaced"
+
+
+def test_overwrite_short_option_works(copy):
+    copy.run_script(SCRIPT, *args(copy))
+
+    run = copy.run_script(SCRIPT, "-w", *args(copy))
+
+    assert any(m.errno == "9061" for m in own(run)), run.describe()
+
+
+def test_overwrite_still_copies_when_nothing_is_there(copy):
+    run = copy.run_script(SCRIPT, "--overwrite", *args(copy))
+
+    assert any(m.errno == "9061" for m in own(run)), run.describe()
+    assert "payload.gz" in copy.remote(f"ls -1 {REMOTE_DIR}").stdout
+
+
+def test_the_short_options_take_values(copy):
+    """The short options used to be declared to `getopt` as `hsvofuk` — no
+    `d`, and none of them taking an argument — so `-f file` and friends never
+    worked. Only the long form was usable."""
+    run = copy.run_script(SCRIPT, "-f", LOCAL, "-o", copy.sshd,
+                          "-d", REMOTE_DIR, "-u", SSH_REMOTE_USER,
+                          "-k", SSH_KEY)
+
+    assert any(m.errno == "9061" for m in own(run)), run.describe()
+    assert "payload.gz" in copy.remote(f"ls -1 {REMOTE_DIR}").stdout

@@ -21,7 +21,7 @@ initscript $SCRIPTID $NO_OF_ERR
 
 
 # get command line arguments
-INPUTARGS=`/usr/bin/getopt --options "hsvofuk" --long "help,screen,verbose,host:,key:,user:,file:,dir:" -- "$@"`
+INPUTARGS=`/usr/bin/getopt --options "hsvwo:f:u:d:k:" --long "help,screen,verbose,overwrite,host:,key:,user:,file:,dir:" -- "$@"`
 if [ $? != 0 ] ; then schelp ; fi
 #echo "TEMP: >$TEMP<"
 eval set -- "$INPUTARGS"
@@ -30,6 +30,7 @@ while true; do
   case "$1" in
     -s|--screen  ) PRINTTOSCREEN=1; shift;;
     -v|--verbose ) PRINTVERBOSESCREEN=1 ; shift;;
+    -w|--overwrite ) OVERWRITE=1 ; shift;;
     -o|--host    ) SSHHOST=$2 ; shift 2;;
     -f|--file )    SSHFILE="$2" ; shift 2;;
     -u|--user )    SSHTOUSER=$2 ; shift 2;;
@@ -60,11 +61,14 @@ fi
 BASE_FILE_NAME=$(basename "$SSHFILE")
 
 SCRIPTINDEX=$(addOneToIndex $SCRIPTINDEX)
-CHECK_REMOTE_FILE_ALREADY_EXIST=$(${SYSCHECK_HOME}/related-available/915_remote_command_via_ssh.sh --host="${SSHHOST}" --user="${SSHTOUSER}" --key="${SSHFROMKEY}" --command="ls -1  \"${SSHDIR}/${BASE_FILE_NAME}\"" | tail -1)
-FIXED_REMOTE_FILE_ALREADY_EXIST=$(echo "${CHECK_REMOTE_FILE_ALREADY_EXIST}" | grep "${BASE_FILE_NAME}")
-if [ "x$FIXED_REMOTE_FILE_ALREADY_EXIST" == "x${SSHDIR}/${BASE_FILE_NAME}" ] ; then
-  printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX}  -l $ERROR -e ${ERRNO[7]} -d "${DESCR[7]}" -1 "${SSHHOST}" -2 "${CHECK_REMOTE_FILE_ALREADY_EXIST}" -3 "${SSHFILE}"
-  exit 1
+# refuse to replace an existing remote file unless --overwrite is given (sftp put replaces it), eg. publishing a new crl
+if [ "x$OVERWRITE" != "x1" ] ; then
+  CHECK_REMOTE_FILE_ALREADY_EXIST=$(${SYSCHECK_HOME}/related-available/915_remote_command_via_ssh.sh --host="${SSHHOST}" --user="${SSHTOUSER}" --key="${SSHFROMKEY}" --command="ls -1  \"${SSHDIR}/${BASE_FILE_NAME}\"" | tail -1)
+  FIXED_REMOTE_FILE_ALREADY_EXIST=$(echo "${CHECK_REMOTE_FILE_ALREADY_EXIST}" | grep "${BASE_FILE_NAME}")
+  if [ "x$FIXED_REMOTE_FILE_ALREADY_EXIST" == "x${SSHDIR}/${BASE_FILE_NAME}" ] ; then
+    printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX}  -l $ERROR -e ${ERRNO[7]} -d "${DESCR[7]}" -1 "${SSHHOST}" -2 "${CHECK_REMOTE_FILE_ALREADY_EXIST}" -3 "${SSHFILE}"
+    exit 1
+  fi
 fi
 
 SCRIPTINDEX=$(addOneToIndex $SCRIPTINDEX)

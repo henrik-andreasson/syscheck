@@ -307,6 +307,42 @@ def test_a_remote_publish_reaches_the_host(publish):
     unreachable host: the connection would succeed if `906` were given the
     arguments. `906` exits on its own missing-file guard before any ssh is
     attempted, and `905` reports `ERRNO[2]`."""
+    remote_setup(publish)
+
+    res = run(publish)
+
+    assert any(m.errno == "9058" for m in own(res)), own(res)
+
+
+def test_a_remote_republish_replaces_the_previous_crl(publish):
+    """A CRL is reissued under the same name, so `put()` passes `--overwrite`
+    to `906`. Without it every publish after the first stopped at `906`'s
+    "remote file already exist" guard (9067) and `905` reported `ERRNO[2]`,
+    leaving the old CRL on the host until it expired."""
+    remote_setup(publish)
+    run(publish)
+
+    # reissue: a new CRL with a higher crlNumber under the same name
+    publish.exec(f"cd {CA_DIR} && openssl ca -config ca.cnf -gencrl -crldays 30 "
+                 f"-out fresh.pem 2>/dev/null && "
+                 f"openssl crl -in fresh.pem -outform der -out fresh.crl").check()
+    local = publish.exec(f"sha1sum {CA_DIR}/fresh.crl").check().stdout.split()[0]
+
+    res = run(publish)
+
+    assert any(m.errno == "9058" for m in own(res)), own(res)
+    # not "no 9052": checkcrl's valid-CRL message reuses ERRNO[2] at INFO level
+    assert not any(m.level == "E" for m in own(res)), own(res)
+    remote = publish.exec([
+        "ssh", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+        "-o", "LogLevel=ERROR", "-i", "/root/.ssh/id_syscheck",
+        "-l", "syscheckbak", publish.sshd,
+        f"sha1sum {REMOTE_DIR}/TestCA.crl"]).check().stdout.split()[0]
+    assert remote == local, "the remote CRL was not replaced"
+
+
+def remote_setup(publish):
+    """Point `905` at the real sshd node with an empty remote directory."""
     publish.exec(f"ln -sf {publish.home}/related-available/906_ssh-copy-to-remote-machine.sh "
                  f"{publish.home}/related-enabled/906_ssh-copy-to-remote-machine.sh").check()
     for scriptid, key in (("906", "SSHTIMEOUT"), ("915", "SSHOPTIONS")):
@@ -323,10 +359,6 @@ def test_a_remote_publish_reaches_the_host(publish):
                                             directory=REMOTE_DIR,
                                             user="syscheckbak",
                                             key="/root/.ssh/id_syscheck"))
-
-    res = run(publish)
-
-    assert any(m.errno == "9058" for m in own(res)), own(res)
 
 
 def test_help_documents_every_error_code(publish):

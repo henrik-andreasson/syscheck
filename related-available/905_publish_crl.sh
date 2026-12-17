@@ -64,7 +64,7 @@ put () {
     SSHKEY=$4
     SSHUSER=$5
 
-    $SYSCHECK_HOME/related-available/906_ssh-copy-to-remote-machine.sh -s --file="$CRLFILE" --host="$REMOTEHOST" --dir="$REMOTEDIR" --user="$SSHUSER" --key="$SSHKEY"
+    $SYSCHECK_HOME/related-available/906_ssh-copy-to-remote-machine.sh -s --overwrite --file="$CRLFILE" --host="$REMOTEHOST" --dir="$REMOTEDIR" --user="$SSHUSER" --key="$SSHKEY"
 
     if [ $? = 0 ] ; then
         printlogmess -n ${SCRIPTNAME} -i ${SCRIPTID} -x ${SCRIPTINDEX} -l $INFO -e ${ERRNO[8]} -d "${DESCR[8]}" -1 $CRLNAME -2 $REMOTEHOST

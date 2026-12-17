@@ -104,6 +104,9 @@ Script used to copy files to other hosts/directorys usage: ./906_ssh-copy-to-rem
 if you dont specify to-username the same user as the one executing this script will be used, 
 if from-ssh-key is not specified default key will be used)
 
+If the file already exists on the remote host the copy is refused (9067), add '-w' or '--overwrite' to replace it.
+905_publish_crl.sh and 925_publish_crl_from_file.sh always use --overwrite since a new CRL replaces the old one.
+
 Error code / description - What to do
 
 9061 / file transfered ok - ok

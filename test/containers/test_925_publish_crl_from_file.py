@@ -190,3 +190,19 @@ def test_help_documents_every_error_code(publish):
 
     for errno in ("9251", "9252", "9253", "9254"):
         assert f"{errno} / " in res.output, res.output
+
+
+# --- republishing -----------------------------------------------------------
+
+def test_a_second_publish_replaces_the_crl(publish):
+    """A CRL is republished under the same name every time it is reissued, so
+    `925` asks `906` to `--overwrite`. Without it the second run hit 9067
+    ("remote file already exist") and the old CRL stayed up until it expired."""
+    publish.run_script(SCRIPT, f"--crlfile={CRL}")
+    publish.exec(f"printf 'newer-crl-bytes\\n' > {CRL}").check()
+
+    run = publish.run_script(SCRIPT, f"--crlfile={CRL}")
+
+    assert any(m.errno == "9251" and m.level == "I" for m in own(run)), run.describe()
+    res = publish.remote(f"cat {REMOTE_DIR}/current.crl")
+    assert "newer-crl-bytes" in res.stdout, res.output
