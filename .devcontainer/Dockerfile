@@ -32,6 +32,7 @@ RUN apt-get update \
         iptables \
         uidmap \
         fuse-overlayfs \
+        python3 \
     && sed -i 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen \
     && locale-gen \
     && rm -rf /var/lib/apt/lists/*
