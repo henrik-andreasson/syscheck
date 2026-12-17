@@ -1,0 +1,1780 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../cmp_dates/">
+      
+      
+        <link rel="next" href="../container-plan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Testing - Syscheck</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#syscheck-container-test-suite" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Syscheck" class="md-header__button md-logo" aria-label="Syscheck" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Syscheck
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Testing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/henrik-andreasson/syscheck" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Syscheck
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Syscheck" class="md-nav__button md-logo" aria-label="Syscheck" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Syscheck
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/henrik-andreasson/syscheck" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Syscheck
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MariaDB Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssh-keys-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-with-op5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OP5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output-destinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output destinations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syscheck-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Syscheck scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../related-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Related Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../db-consistency-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB consistency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certificate_and_revovation_archival/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archiving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    upgrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getroot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    getroot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../help-getroot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    getroot help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../help-logbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logbook Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cmp_dates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Util cmpdates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="title">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      title
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the suite
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running the suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding a test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#to-an-existing-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To an existing suite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-suite-for-a-new-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A suite for a new script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#harness-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harness reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fake-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fake binaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documenting-a-defect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documenting a defect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-markers-or-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New markers or dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removing tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-single-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A single test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skipping-instead-of-deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skipping instead of deleting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-suite-when-its-script-is-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A suite, when its script is removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="title">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      title
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the suite
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running the suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding a test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#to-an-existing-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To an existing suite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-suite-for-a-new-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A suite for a new script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#harness-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harness reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fake-binaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fake binaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documenting-a-defect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documenting a defect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#new-markers-or-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New markers or dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removing tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-single-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A single test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skipping-instead-of-deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skipping instead of deleting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-suite-when-its-script-is-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A suite, when its script is removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="syscheck-container-test-suite">Syscheck container test suite<a class="headerlink" href="#syscheck-container-test-suite" title="Permanent link">&para;</a></h1>
+<h2 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Author</th>
+<th>Date</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>Henrik Andreasson</td>
+<td>2026-09-28</td>
+<td>Initial version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p><code>test/containers/</code> is an end-to-end test suite built on
+<a href="https://docs.pytest.org/">pytest</a> and
+<a href="https://testcontainers-python.readthedocs.io/">testcontainers</a>. Every
+<code>sc_*</code> check and every <code>related</code> script is run inside a throwaway Debian
+container laid out like a real install (<code>/opt/syscheck</code>), and the tests assert
+on the messages the script prints.</p>
+<p>What a script talks to decides how it is tested:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Used when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REAL-OS</strong></td>
+<td>the script reads state the container really has (<code>df</code>, processes, syslog)</td>
+<td><code>sc_01</code>, <code>sc_07</code></td>
+</tr>
+<tr>
+<td><strong>REAL-SVC</strong></td>
+<td>the dependency has an official image (MariaDB, Redis, sshd, MinIO)</td>
+<td><code>sc_18</code>, <code>sc_34</code>, <code>904</code></td>
+</tr>
+<tr>
+<td><strong>MOCK-SRV</strong></td>
+<td>an HTTP API whose answers the test controls</td>
+<td><code>sc_02</code>, <code>sc_37</code></td>
+</tr>
+<tr>
+<td><strong>FAKE-BIN</strong></td>
+<td>vendor hardware tooling that cannot be containerised (<code>omreport</code>, <code>lunacm</code>)</td>
+<td><code>sc_35</code>, <code>sc_39</code></td>
+</tr>
+<tr>
+<td><strong>FIXTURE</strong></td>
+<td>the script parses a file (log, CRL, certificate)</td>
+<td><code>sc_08</code>, <code>sc_20</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>test/containers/PLAN.md</code> records the strategy chosen for each script and
+<code>test/containers/REPORT.md</code> the coverage and the defects found.</p>
+<h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">test</span><span class="o">/</span><span class="n">containers</span><span class="o">/</span>
+<span class="w">  </span><span class="n">run</span><span class="o">.</span><span class="n">sh</span><span class="w">                 </span><span class="n">entry</span><span class="w"> </span><span class="n">point</span><span class="p">:</span><span class="w"> </span><span class="n">creates</span><span class="w"> </span><span class="o">.</span><span class="n">venv</span><span class="o">/</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">runs</span><span class="w"> </span><span class="n">pytest</span>
+<span class="w">  </span><span class="n">requirements</span><span class="o">.</span><span class="n">txt</span><span class="w">       </span><span class="n">python</span><span class="w"> </span><span class="n">dependencies</span>
+<span class="w">  </span><span class="n">pytest</span><span class="o">.</span><span class="n">ini</span><span class="w">             </span><span class="n">pytest</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="p">(</span><span class="o">--</span><span class="n">strict</span><span class="o">-</span><span class="n">markers</span><span class="p">)</span>
+<span class="w">  </span><span class="n">Dockerfile</span><span class="o">.</span><span class="n">syscheck</span><span class="w">    </span><span class="n">base</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">scripts</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="ow">in</span>
+<span class="w">  </span><span class="n">syscheck_harness</span><span class="o">.</span><span class="n">py</span><span class="w">    </span><span class="n">container</span><span class="w"> </span><span class="n">lifecycle</span><span class="p">,</span><span class="w"> </span><span class="n">exec</span><span class="w"> </span><span class="n">helpers</span><span class="p">,</span><span class="w"> </span><span class="nb">log</span><span class="w"> </span><span class="n">parsers</span><span class="p">,</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="n">helpers</span>
+<span class="w">  </span><span class="n">conftest</span><span class="o">.</span><span class="n">py</span><span class="w">            </span><span class="n">shared</span><span class="w"> </span><span class="n">fixtures</span><span class="p">:</span><span class="w"> </span><span class="n">syscheck</span><span class="p">,</span><span class="w"> </span><span class="n">syscheck_network</span><span class="p">,</span><span class="w"> </span><span class="n">mariadb_node</span><span class="p">,</span><span class="w"> </span><span class="n">sshd_node</span>
+<span class="w">  </span><span class="n">test_sc_NN_</span><span class="o">*.</span><span class="n">py</span><span class="w">        </span><span class="n">one</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">sc_</span><span class="w"> </span><span class="n">check</span>
+<span class="w">  </span><span class="n">test_9NN_</span><span class="o">*.</span><span class="n">py</span><span class="w">          </span><span class="n">one</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">per</span><span class="w"> </span><span class="n">related</span><span class="w"> </span><span class="n">script</span>
+<span class="w">  </span><span class="n">test_</span><span class="o">*.</span><span class="n">py</span><span class="w">              </span><span class="n">cross</span><span class="o">-</span><span class="n">cutting</span><span class="w"> </span><span class="n">suites</span><span class="w"> </span><span class="p">(</span><span class="n">syscheck</span><span class="o">.</span><span class="n">sh</span><span class="p">,</span><span class="w"> </span><span class="n">shared</span><span class="w"> </span><span class="n">library</span><span class="p">,</span><span class="w"> </span><span class="n">packaging</span><span class="p">,</span><span class="w"> </span><span class="n">ansible</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="p">)</span>
+<span class="w">  </span><span class="o">*</span><span class="n">_sample_output</span><span class="o">.</span><span class="n">txt</span><span class="w">    </span><span class="n">captured</span><span class="w"> </span><span class="n">real</span><span class="w"> </span><span class="k">tool</span><span class="w"> </span><span class="n">output</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">FAKE</span><span class="o">-</span><span class="n">BIN</span><span class="w"> </span><span class="n">tests</span>
+<span class="w">  </span><span class="n">PLAN</span><span class="o">.</span><span class="n">md</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">REPORT</span><span class="o">.</span><span class="n">md</span><span class="w">    </span><span class="n">test</span><span class="w"> </span><span class="n">plan</span><span class="p">,</span><span class="w"> </span><span class="n">coverage</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">findings</span>
+</code></pre></div>
+
+<h2 id="running-the-suite">Running the suite<a class="headerlink" href="#running-the-suite" title="Permanent link">&para;</a></h2>
+<h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Docker, reachable by the current user (<code>docker ps</code> must work).</li>
+<li><code>python3</code> with <code>python3-venv</code>.</li>
+<li>Network access the first time, to pull <code>debian:trixie-slim</code>, <code>mariadb:11</code>,
+  <code>redis:7</code> etc. and to install the python packages.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the dev container the Docker engine may be missing even though the
+container is privileged. Install <code>docker-ce</code> as in
+<code>.devcontainer/Dockerfile</code> and run <code>.devcontainer/start-docker.sh</code>. A shell
+started before the <code>docker</code> group existed is not in it; use
+<code>sg docker -c './run.sh'</code> for that first session.</p>
+</div>
+<h3 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h3>
+<p><code>run.sh</code> passes all its arguments straight to pytest.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>test/containers
+
+./run.sh<span class="w">                                  </span><span class="c1"># everything (~15 minutes)</span>
+./run.sh<span class="w"> </span>-q<span class="w">                               </span><span class="c1"># everything, terse output</span>
+./run.sh<span class="w"> </span>test_sc_01_diskusage.py<span class="w"> </span>-v<span class="w">       </span><span class="c1"># one script's suite</span>
+./run.sh<span class="w"> </span>test_sc_34_redis.py::test_a_live_server_answers_pong<span class="w">   </span><span class="c1"># one test</span>
+./run.sh<span class="w"> </span>-k<span class="w"> </span>diskusage<span class="w">                     </span><span class="c1"># select by keyword</span>
+./run.sh<span class="w"> </span>-m<span class="w"> </span>known_bug<span class="w">                     </span><span class="c1"># only the open-defect tests</span>
+./run.sh<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span><span class="w">                    </span><span class="c1"># skip suites that start extra containers</span>
+./run.sh<span class="w"> </span>-x<span class="w"> </span>--lf<span class="w">                          </span><span class="c1"># re-run last failures, stop at the first</span>
+</code></pre></div>
+
+<p>On first use <code>run.sh</code> creates <code>.venv/</code> and installs <code>requirements.txt</code>. To pick
+up changed requirements, delete <code>.venv/</code> and run again.</p>
+<h3 id="reports">Reports<a class="headerlink" href="#reports" title="Permanent link">&para;</a></h3>
+<div class="codehilite"><pre><span></span><code>./run.sh<span class="w"> </span>--junitxml<span class="o">=</span>report.xml<span class="w">                      </span><span class="c1"># JUnit XML, for CI</span>
+./run.sh<span class="w"> </span>--html<span class="o">=</span>report.html<span class="w"> </span>--self-contained-html<span class="w">   </span><span class="c1"># standalone HTML page</span>
+</code></pre></div>
+
+<h3 id="reading-the-result">Reading the result<a class="headerlink" href="#reading-the-result" title="Permanent link">&para;</a></h3>
+<p>A healthy run looks like:</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">553</span><span class="w"> </span><span class="n">passed</span><span class="p">,</span><span class="w"> </span><span class="mf">18</span><span class="w"> </span><span class="n">xfailed</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="mf">952.03</span><span class="n">s</span><span class="w"> </span><span class="p">(</span><span class="mf">0</span><span class="p">:</span><span class="mf">15</span><span class="p">:</span><span class="mf">52</span><span class="p">)</span>
+</code></pre></div>
+
+<ul>
+<li><strong>passed</strong> — the script behaves as the test says it should.</li>
+<li><strong>xfailed</strong> — an open, known defect. The test asserts the <em>correct</em>
+  behaviour and is marked <code>xfail(strict=True)</code> with the defect id in the reason.</li>
+<li><strong>XPASS (strict) / failed</strong> on an xfail test — the defect has been fixed.
+  Remove the <code>xfail</code> marker and mark the defect fixed in <code>REPORT.md</code>.</li>
+</ul>
+<h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The image is built once from <code>Dockerfile.syscheck</code> and cached by Docker.</li>
+<li>The repository is mounted read-only at <code>/src</code> and copied into
+  <code>/opt/syscheck</code>, the same layout as an installed package. Your working tree is
+  what gets tested — there is no need to build or install anything first.</li>
+<li>One syscheck container is started per session. Before each test the
+  <code>syscheck</code> fixture calls <code>reset()</code>, which restores <code>config/</code>, <code>lang/</code>, <code>lib/</code>,
+  <code>scripts-*/</code> and <code>related-*/</code> from <code>/src</code>, clears <code>var/last_status</code>, the logs,
+  syslog, <code>/usr/local/bin</code> and the tmpfs mounts, and kills stray processes.</li>
+<li>Service containers (MariaDB, Redis, sshd, HTTP mock, OCSP responder) are
+  started on a shared Docker network and addressed by container name.</li>
+</ul>
+<p>Containers left over after an interrupted run can be found with
+<code>docker ps -a</code> and removed with <code>docker rm -f</code>.</p>
+<h2 id="adding-a-test">Adding a test<a class="headerlink" href="#adding-a-test" title="Permanent link">&para;</a></h2>
+<h3 id="to-an-existing-suite">To an existing suite<a class="headerlink" href="#to-an-existing-suite" title="Permanent link">&para;</a></h3>
+<p>Open the script&rsquo;s file (<code>test_sc_NN_*.py</code> or <code>test_9NN_*.py</code>) and add a
+function whose name starts with <code>test_</code> and says what behaviour it pins:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_error_when_usage_is_above_the_error_limit</span><span class="p">(</span><span class="n">syscheck</span><span class="p">,</span> <span class="n">filled</span><span class="p">):</span>
+    <span class="n">syscheck</span><span class="o">.</span><span class="n">set_script_config</span><span class="p">(</span><span class="s2">"01"</span><span class="p">,</span> <span class="n">config</span><span class="p">((</span><span class="n">FS_A</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span>
+    <span class="n">run</span> <span class="o">=</span> <span class="n">syscheck</span><span class="o">.</span><span class="n">run_script</span><span class="p">(</span><span class="s2">"sc_01_diskusage.sh"</span><span class="p">)</span>
+
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">only</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">msg</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="s2">"E"</span>
+    <span class="k">assert</span> <span class="n">msg</span><span class="o">.</span><span class="n">errno</span> <span class="o">==</span> <span class="s2">"012"</span>
+</code></pre></div>
+
+<p>Assert on parsed fields, not on raw output lines: those contain a date and a
+hostname. Use <code>run.describe()</code> as the assertion message so a failure shows
+what the script actually printed.</p>
+<h3 id="a-suite-for-a-new-script">A suite for a new script<a class="headerlink" href="#a-suite-for-a-new-script" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Create <code>test/containers/test_sc_NN_&lt;name&gt;.py</code> (for a check) or
+   <code>test_9NN_&lt;name&gt;.py</code> (for a related script). pytest collects any
+   <code>test_*.py</code>, so nothing needs registering.</li>
+<li>Start with a module docstring saying what the script does and which
+   strategy (REAL-OS, REAL-SVC, &hellip;) the suite uses and why.</li>
+<li>Write a small <code>config(...)</code> helper that renders <code>config/NN.conf</code> from
+   arguments, and set it per test with <code>syscheck.set_script_config("NN", ...)</code>.
+   That file is sourced after <code>common.conf</code>, so it can override common settings
+   too. <code>reset()</code> puts the original back afterwards.</li>
+<li>Cover at least: the OK path, each WARN/ERROR path, the boundary of every
+   threshold, and the dependency being absent or unreachable.</li>
+<li>If the suite starts extra containers, add <code>pytestmark = pytest.mark.slow</code>.</li>
+<li>Add a row for the script to <code>PLAN.md</code> and a section to <code>REPORT.md</code>.</li>
+</ol>
+<p>A minimal suite:</p>
+<div class="codehilite"><pre><span></span><code><span class="sd">"""End-to-end tests for scripts-available/sc_19_alive.sh.</span>
+
+<span class="sd">REAL-OS: the script only emits a heartbeat, so the message is the contract.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="n">SCRIPT</span> <span class="o">=</span> <span class="s2">"sc_19_alive.sh"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_emits_a_single_heartbeat</span><span class="p">(</span><span class="n">syscheck</span><span class="p">):</span>
+    <span class="n">run</span> <span class="o">=</span> <span class="n">syscheck</span><span class="o">.</span><span class="n">run_script</span><span class="p">(</span><span class="n">SCRIPT</span><span class="p">)</span>
+
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">only</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">msg</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="s2">"I"</span>
+    <span class="k">assert</span> <span class="n">msg</span><span class="o">.</span><span class="n">errno</span> <span class="o">==</span> <span class="s2">"193"</span>
+    <span class="k">assert</span> <span class="n">msg</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"I'm alive"</span><span class="p">,</span> <span class="n">run</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</code></pre></div>
+
+<p><code>run_script</code> looks in <code>scripts-available/</code> by default. Related scripts and
+other files are given as a path relative to the install root:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">run</span> <span class="o">=</span> <span class="n">syscheck</span><span class="o">.</span><span class="n">run_script</span><span class="p">(</span><span class="s2">"related-available/917_archive_file.sh"</span><span class="p">,</span> <span class="s2">"/tmp/src/access.log"</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="harness-reference">Harness reference<a class="headerlink" href="#harness-reference" title="Permanent link">&para;</a></h3>
+<p><code>syscheck</code> is a <code>SyscheckContainer</code> (see <code>syscheck_harness.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_script_config(id, text)</code></td>
+<td>replace <code>config/&lt;id&gt;.conf</code></td>
+</tr>
+<tr>
+<td><code>run_script(name, *args, env=)</code></td>
+<td>run with <code>--screen</code>, return a <code>ScriptRun</code></td>
+</tr>
+<tr>
+<td><code>install_fake_bin(name, body)</code></td>
+<td>drop an executable into <code>/usr/local/bin</code> (first on <code>PATH</code>)</td>
+</tr>
+<tr>
+<td><code>start_process(name)</code></td>
+<td>start a long-lived process, returns its pid</td>
+</tr>
+<tr>
+<td><code>free_pid()</code></td>
+<td>a pid not in use, for stale-pidfile cases</td>
+</tr>
+<tr>
+<td><code>fill_filesystem(mount, pct)</code></td>
+<td>fill <code>/mnt/tfs_a</code> or <code>/mnt/tfs_b</code> to a percentage</td>
+</tr>
+<tr>
+<td><code>exec(cmd)</code> / <code>bash(script)</code></td>
+<td>run arbitrary commands; <code>.check()</code> raises on non-zero exit</td>
+</tr>
+<tr>
+<td><code>write_file</code> / <code>read_file</code> / <code>file_exists</code></td>
+<td>files inside the container</td>
+</tr>
+<tr>
+<td><code>last_status()</code> / <code>file_log()</code> / <code>syslog()</code></td>
+<td>the non-screen output sinks</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>ScriptRun</code> has <code>.exit_code</code>, <code>.stdout</code>, <code>.stderr</code>, <code>.messages</code> (each with
+<code>level</code>, <code>errno</code>, <code>index</code>, <code>scriptid</code>, <code>scriptname</code>, <code>text</code>), <code>.levels</code>,
+<code>.errnos</code>, <code>.only()</code> (asserts exactly one message) and <code>.describe()</code>.</p>
+<p>Service helpers, each returning a container handle and the name to reach it by
+on the test network:</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_mariadb_node</code></td>
+<td><code>mariadb:11</code> (also the session fixture <code>mariadb_node</code>)</td>
+</tr>
+<tr>
+<td><code>start_redis_node</code></td>
+<td><code>redis:7</code> with <code>requirepass</code></td>
+</tr>
+<tr>
+<td><code>start_sshd_node</code></td>
+<td>key-only sshd (also the session fixture <code>sshd_node</code>)</td>
+</tr>
+<tr>
+<td><code>start_http_server</code></td>
+<td>a mock HTTP server serving <code>{path: {status, body, delay}}</code>; <code>set_routes()</code> changes answers without a restart</td>
+</tr>
+<tr>
+<td><code>start_ocsp_responder</code></td>
+<td>a real <code>openssl ocsp</code> responder over a generated CA</td>
+</tr>
+</tbody>
+</table>
+<p>Scope a service fixture to the module when the tests only read from it, and
+stop it in a <code>finally</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"module"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">redis_node</span><span class="p">(</span><span class="n">syscheck_network</span><span class="p">):</span>
+    <span class="n">tc</span><span class="p">,</span> <span class="n">name</span> <span class="o">=</span> <span class="n">start_redis_node</span><span class="p">(</span><span class="n">syscheck_network</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">PASSWORD</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">name</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">tc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Tests that need to stop or break a service should start a private one rather
+than touching the shared one.</p>
+<h3 id="fake-binaries">Fake binaries<a class="headerlink" href="#fake-binaries" title="Permanent link">&para;</a></h3>
+<p>For vendor tools, install a fake that replays output:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">syscheck</span><span class="o">.</span><span class="n">install_fake_bin</span><span class="p">(</span><span class="s2">"omreport"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"cat &lt;&lt;'EOF'</span><span class="se">\n</span><span class="si">{</span><span class="n">FIXTURE</span><span class="si">}</span><span class="se">\n</span><span class="s2">EOF</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Fixtures must come from <strong>real</strong> tool output where at all possible (see the
+<code>*_sample_output.txt</code> files). If a fixture is reconstructed, mark it
+<code># UNVERIFIED SHAPE</code> so the gap is visible. If the script&rsquo;s behaviour depends on
+how it calls the tool, have the fake record its argv to a file and assert on
+that.</p>
+<h3 id="documenting-a-defect">Documenting a defect<a class="headerlink" href="#documenting-a-defect" title="Permanent link">&para;</a></h3>
+<p>When a test shows the script is wrong, write the test for the <em>correct</em>
+behaviour and mark it:</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">known_bug</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xfail</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"Dnn: short description of the defect"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_the_behaviour_the_script_should_have</span><span class="p">(</span><span class="n">syscheck</span><span class="p">):</span>
+    <span class="o">...</span>
+</code></pre></div>
+
+<p>Give the defect the next free <code>Dnn</code> id and describe it in <code>REPORT.md</code>. When the
+script is fixed the test XPASSes, strict mode turns that into a failure, and
+the marker is removed.</p>
+<h3 id="new-markers-or-dependencies">New markers or dependencies<a class="headerlink" href="#new-markers-or-dependencies" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Markers are registered in <code>conftest.py</code> (<code>pytest_configure</code>); <code>pytest.ini</code>
+  uses <code>--strict-markers</code>, so an unregistered marker is an error.</li>
+<li>Python packages go in <code>requirements.txt</code> (then delete <code>.venv/</code>).</li>
+<li>OS packages a script needs go in <code>Dockerfile.syscheck</code>; the image is rebuilt
+  automatically on the next run.</li>
+<li>Shared fixtures go in <code>conftest.py</code>; new service helpers in
+  <code>syscheck_harness.py</code>.</li>
+</ul>
+<h2 id="removing-tests">Removing tests<a class="headerlink" href="#removing-tests" title="Permanent link">&para;</a></h2>
+<h3 id="a-single-test">A single test<a class="headerlink" href="#a-single-test" title="Permanent link">&para;</a></h3>
+<p>Delete the function. If it was an <code>xfail</code>, update the defect in <code>REPORT.md</code>
+(fixed, won&rsquo;t fix, or gone with the script).</p>
+<h3 id="skipping-instead-of-deleting">Skipping instead of deleting<a class="headerlink" href="#skipping-instead-of-deleting" title="Permanent link">&para;</a></h3>
+<p>To keep a test but not run it, e.g. while a dependency is unavailable:</p>
+<div class="codehilite"><pre><span></span><code><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="s2">"no access to HP hardware to capture output"</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Prefer <code>xfail(strict=True)</code> for anything that is a known defect — a skip hides
+the moment it gets fixed.</p>
+<h3 id="a-suite-when-its-script-is-removed">A suite, when its script is removed<a class="headerlink" href="#a-suite-when-its-script-is-removed" title="Permanent link">&para;</a></h3>
+<p>When a script is deleted from syscheck, remove everything that belonged to it
+in the same change. For example, deleting <code>sc_43_rittal_rack_sensors.sh</code> meant:</p>
+<ol>
+<li><code>scripts-available/sc_NN_*.sh</code> (or <code>related-available/9NN_*.sh</code>) and any
+   link in <code>scripts-enabled/</code> / <code>related-enabled/</code>.</li>
+<li><code>config/NN.conf</code> and <code>lang/NN.*</code>.</li>
+<li>The ansible role&rsquo;s tasks/templates/defaults for it, and its keys in
+   <code>test_ansible_templates.py</code>.</li>
+<li><code>test/containers/test_sc_NN_*.py</code> and any <code>*_sample_output.txt</code> it used.</li>
+<li>Harness helpers, fixtures, <code>Dockerfile.syscheck</code> packages and
+   <code>requirements.txt</code> entries that <strong>only</strong> that suite used. Check with
+   <code>grep -rn &lt;helper&gt; test/containers</code> before removing.</li>
+<li>The script&rsquo;s row in <code>PLAN.md</code> (strike it through with a note) and a note in
+   <code>REPORT.md</code> that its open defects went with it.</li>
+<li>References in <code>docs/</code> (<code>syscheck-scripts.md</code>, <code>related-scripts.md</code>).</li>
+</ol>
+<p>Then run the full suite. <code>test_packaging.py</code> checks install-wide invariants
+(every script answers <code>--scriptid</code>, ids are unique, every error code used has a
+description) and <code>test_ansible_templates.py</code> renders the ansible templates, so
+a half-removed script tends to show up there.</p>
+<div class="codehilite"><pre><span></span><code>./run.sh<span class="w"> </span>-q
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy 2025 Henrik Andreasson
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
